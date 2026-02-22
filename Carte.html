@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carte de visite - Ambassagou Éleazar Yalcouyé</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #e8e8e8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .carte-container {
+            margin-bottom: 24px;
+        }
+        .carte-visite {
+            width: 520px;
+            max-width: 100%;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 36px 40px;
+        }
+        .carte-logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .carte-logo img {
+            max-width: 200px;
+            height: auto;
+            max-height: 48px;
+            object-fit: contain;
+        }
+        .carte-body {
+            display: flex;
+            flex-direction: row;
+            gap: 28px;
+            align-items: flex-start;
+        }
+        .carte-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .carte-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1E2B4B;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+        .carte-title {
+            font-size: 0.9rem;
+            color: #4F5C75;
+            margin-bottom: 16px;
+        }
+        .carte-line {
+            width: 40px;
+            height: 2px;
+            background: #D12E4A;
+            margin-bottom: 16px;
+        }
+        .carte-qr {
+            width: 88px;
+            height: 88px;
+            padding: 6px;
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+        }
+        .carte-qr img,
+        .carte-qr canvas {
+            width: 76px !important;
+            height: 76px !important;
+            display: block;
+        }
+        .carte-right {
+            width: 160px;
+            height: 160px;
+            flex-shrink: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #fafafa;
+        }
+        .carte-portrait {
+            width: 160px;
+            height: 160px;
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        @media (max-width: 575px) {
+            .carte-visite { padding: 24px 20px; }
+            .carte-body { flex-direction: column; }
+            .carte-logo img { max-width: 160px; }
+        }
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #fff;
+            background: #059669;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+            box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
+        }
+        .btn-download:hover {
+            background: #047857;
+            transform: translateY(-1px);
+        }
+        .btn-download svg {
+            width: 18px;
+            height: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="carte-container">
+        <div class="carte-visite" id="carte-visite">
+            <div class="carte-logo">
+                <img src="Assetsly/sagou/yal.jpeg" alt="YAL SERVICE - Commerce général et prestation de service">
+            </div>
+            <div class="carte-body">
+                <div class="carte-left">
+                    <h1 class="carte-name">Ambassagou Éleazar Yalcouyé</h1>
+                    <p class="carte-title">Financier & Comptable — YAL SERVICE</p>
+                    <div class="carte-line"></div>
+                    <div class="carte-qr" id="qr-code"></div>
+                </div>
+                <div class="carte-right">
+                    <div class="carte-portrait" 
+                         style="background-image: url('Assetsly/sagou/eleazar.jpeg');"
+                         data-hd="Assetsly/sagou/eleazar-hd.jpeg"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button type="button" class="btn-download" id="btn-download">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Télécharger la carte en PNG (4K)
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var qrContainer = document.getElementById('qr-code');
+            var qrUrl = 'https://hamadoun23.github.io/m23card/sagou.html';
+            
+            try {
+                new QRCode(qrContainer, {
+                    text: qrUrl,
+                    width: 76,
+                    height: 76,
+                    colorDark: '#1E2B4B',
+                    colorLight: '#ffffff'
+                });
+            } catch (e) {
+                qrContainer.innerHTML = '<img src="https://api.qrserver.com/v1/create-qr-code/?size=76x76&data=' + encodeURIComponent(qrUrl) + '&bgcolor=ffffff&color=1E2B4B" alt="QR Code">';
+            }
+
+            document.getElementById('btn-download').addEventListener('click', function() {
+                var carte = document.getElementById('carte-visite');
+                var btn = this;
+                var portraitDiv = carte.querySelector('.carte-portrait');
+                var bgUrl = portraitDiv ? portraitDiv.style.backgroundImage : null;
+                var imgToLoad = bgUrl ? null : carte.querySelector('.carte-portrait');
+                
+                function doCapture(useHdUrl) {
+                    if (portraitDiv && useHdUrl) {
+                        portraitDiv.style.backgroundImage = "url('" + useHdUrl + "')";
+                    }
+                    btn.disabled = true;
+                    btn.textContent = 'Téléchargement 4K...';
+                    var runCapture = function() {
+                    html2canvas(carte, {
+                        scale: 10,
+                        useCORS: true,
+                        allowTaint: true,
+                        backgroundColor: '#ffffff',
+                        logging: false,
+                        imageSmoothingEnabled: true,
+                        imageSmoothingQuality: 'high',
+                        windowWidth: 800,
+                        windowHeight: 600
+                    }).then(function(canvas) {
+                    var portraitUrl = useHdUrl || normalUrl;
+                    var portraitImg = new Image();
+                    portraitImg.onload = function() {
+                        var s = 10;
+                        var px = 320 * s, py = 104 * s, pw = 160 * s, ph = 160 * s;
+                        var r = 12 * s;
+                        var ctx = canvas.getContext('2d');
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.moveTo(px + r, py);
+                        ctx.lineTo(px + pw - r, py);
+                        ctx.quadraticCurveTo(px + pw, py, px + pw, py + r);
+                        ctx.lineTo(px + pw, py + ph - r);
+                        ctx.quadraticCurveTo(px + pw, py + ph, px + pw - r, py + ph);
+                        ctx.lineTo(px + r, py + ph);
+                        ctx.quadraticCurveTo(px, py + ph, px, py + ph - r);
+                        ctx.lineTo(px, py + r);
+                        ctx.quadraticCurveTo(px, py, px + r, py);
+                        ctx.closePath();
+                        ctx.clip();
+                        ctx.imageSmoothingEnabled = true;
+                        ctx.imageSmoothingQuality = 'high';
+                        var iw = portraitImg.naturalWidth, ih = portraitImg.naturalHeight;
+                        var ratio = Math.max(pw / iw, ph / ih);
+                        var sw = iw * ratio, sh = ih * ratio;
+                        ctx.drawImage(portraitImg, 0, 0, iw, ih, px + (pw - sw) / 2, py, sw, sh);
+                        ctx.restore();
+                        finishDownload();
+                    };
+                    portraitImg.onerror = function() { finishDownload(); };
+                    portraitImg.src = portraitUrl;
+                    function finishDownload() {
+                    var link = document.createElement('a');
+                    link.download = 'Carte_Ambassagou_Eleazar_Yalcouye.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                    btn.disabled = false;
+                    btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Télécharger la carte en PNG (4K)';
+                    if (portraitDiv && useHdUrl) {
+                        portraitDiv.style.backgroundImage = bgUrl || "url('Assetsly/sagou/eleazar.jpeg')";
+                    }
+                    };
+                }).catch(function(err) {
+                    console.error(err);
+                    btn.disabled = false;
+                    btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Télécharger la carte en PNG (4K)';
+                    if (portraitDiv && useHdUrl) {
+                        portraitDiv.style.backgroundImage = bgUrl || "url('Assetsly/sagou/eleazar.jpeg')";
+                    }
+                });
+                    };
+                    requestAnimationFrame(function() {
+                        setTimeout(runCapture, useHdUrl ? 150 : 0);
+                    });
+                }
+                
+                var hdUrl = portraitDiv && portraitDiv.getAttribute('data-hd') ? portraitDiv.getAttribute('data-hd') : null;
+                var m = bgUrl ? bgUrl.match(/url\(['"]?([^'")]+)['"]?\)/) : null;
+                var normalUrl = m ? m[1].trim() : 'Assetsly/sagou/eleazar.jpeg';
+                
+                function tryHdThenCapture() {
+                    if (!hdUrl) { doCapture(null); return; }
+                    var hdImg = new Image();
+                    hdImg.onload = function() { doCapture(hdUrl); };
+                    hdImg.onerror = function() { doCapture(null); };
+                    hdImg.src = hdUrl;
+                }
+                
+                var preloadImg = bgUrl ? new Image() : null;
+                if (preloadImg && bgUrl) {
+                    preloadImg.onload = tryHdThenCapture;
+                    preloadImg.onerror = tryHdThenCapture;
+                    preloadImg.src = normalUrl;
+                } else if (imgToLoad && !imgToLoad.complete) {
+                    imgToLoad.addEventListener('load', tryHdThenCapture);
+                    imgToLoad.addEventListener('error', tryHdThenCapture);
+                } else {
+                    tryHdThenCapture();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
